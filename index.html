@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Nepal | Authentic Tourism platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .nav-cart-link{position:relative;display:flex;align-items:center;font-size:20px;color:#fff;text-decoration:none}
+    .cart-badge{position:absolute;top:-8px;right:-8px;background:#e74c3c;color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:2px}
+    .btn-admin-nav{background:linear-gradient(135deg,#e67e22,#d35400);color:#fff!important;padding:7px 14px;border-radius:8px;font-weight:600;font-size:13px}
+    .nav-user-dropdown{position:relative}
+    .nav-user-btn{display:flex;align-items:center;gap:8px;background:none;border:none;color:#fff;cursor:pointer;font-family:Poppins,sans-serif;font-size:13px;font-weight:500}
+    .nav-avatar{width:30px;height:30px;border-radius:50%;border:2px solid #e67e22}
+    .nav-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:#2c3e50;border-radius:12px;min-width:180px;padding:8px 0;box-shadow:0 8px 28px rgba(0,0,0,0.25);display:none;z-index:200}
+    .nav-dropdown.show{display:block}
+    .nav-dropdown a{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#ecf0f1;font-size:13px;text-decoration:none}
+    .nav-dropdown a:hover{background:rgba(255,255,255,0.08)}
+    .btn-sm-nav{padding:8px 16px!important;font-size:13px!important}
+  </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="logo.png" alt="Discover Nepal Logo">
+                    <div class="logo-text">
+                        DISCOVER NEPAL
+                        <span>REAL NEPALFOR GLOBALTOURIST</span>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Nepal's Hidden Treasures</h1>
+                <p>Experience authentic Nepalese culture while supporting rural communities through our smart tourism platform.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Download App</a>
+                    <a href="offlinemaps.html" class="btn btn-secondary">Explore Destinations</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title">Our Features</h2>
+            <p class="section-subtitle">Discover what makes our platform unique in promoting sustainable tourism in Nepal</p>
+            
+            <div class="features-grid">
+                <div class="feature-card" onclick="window.location.href='offlinemaps.html'" style="cursor:pointer">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Offline Maps & Guides</h3>
+                    <p>Access maps and guides even without internet connectivity, perfect for remote areas of Nepal.</p>
+                </div>
+                
+                <div class="feature-card" onclick="window.location.href='AI recommendation.html'" style="cursor:pointer">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>AI Recommendations</h3>
+                    <p>Get personalized trip suggestions based on your interests using our smart AI system.</p>
+                </div>
+                
+                <div class="feature-card" onclick="window.location.href='community.html'" style="cursor:pointer">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Community Driven</h3> 
+                    <p>Locals share their culture directly through stories, events, and authentic experiences.</p>
+                </div>
+                
+                <div class="feature-card" onclick="window.location.href='respectpoints.html'" style="cursor:pointer">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Respect Points</h3>
+                    <p>Earn points by supporting local communities and embracing Nepalese customs.</p>
+                </div>
+                
+                <div class="feature-card" onclick="window.location.href='Marketplace.html'" style="cursor:pointer">
+                    <div class="feature-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Local Marketplace</h3>
+                    <p>Purchase authentic crafts directly from artisans in rural communities.</p>
+                </div>
+                
+                <div class="feature-card" onclick="window.location.href='locallanguage.html'" style="cursor:pointer">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Local Language Support</h3>
+                    <p>Voice input in local languages makes navigation easier for all users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works" style="background-color: var(--light-orange);">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Our simple process connects travelers with authentic Nepalese experiences</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Profile</h3>
+                    <p>Tell us your interests and travel preferences to get personalized recommendations.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Explore Options</h3>
+                    <p>Browse through authentic experiences shared by local communities across Nepal.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Plan Your Trip</h3>
+                    <p>Use our tools to estimate costs, download offline guides, and map your journey.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Travel & Earn</h3>
+                    <p>Visit destinations, support locals, and earn Respect Points for sustainable tourism.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What People Say</h2>
+            <p class="section-subtitle">Hear from travelers and locals about their experiences</p>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Discover Nepal showed me parts of the country I never would have found on my own. The homestay experience in a remote village was life-changing."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah K." class="author-img">
+                        <div class="author-info">
+                            <h4>Sarah K.</h4>
+                            <p>Traveler from Canada</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Thanks to this platform, our village has seen more visitors who genuinely care about our culture. It's helping preserve our traditions."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Rajendra T." class="author-img">
+                        <div class="author-info">
+                            <h4>Rajendra T.</h4>
+                            <p>Local Guide, Mustang</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The AI recommendations were spot-on! I discovered hidden temples and local festivals that weren't in any guidebook."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma L." class="author-img">
+                        <div class="author-info">
+                            <h4>Emma L.</h4>
+                            <p>Traveler from Australia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Experience Real Nepal?</h2>
+            <p>Join our community of travelers and locals working together to promote sustainable tourism while preserving Nepal's rich cultural heritage.</p>
+            <a href="community.html" class="btn btn-primary">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Discover Nepal</h3>
+                    <p>Promoting sustainable tourism by connecting travelers with authentic experiences across all 77 districts of Nepal.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#">Download App</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>For Locals</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Register Your Community</a></li>
+                        <li><a href="#">Share Your Culture</a></li>
+                        <li><a href="#">Sell Local Crafts</a></li>
+                        <li><a href="#">Become a Guide</a></li>
+                        <li><a href="#">Digital Literacy Program</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone"></i> +977-1-XXXXXXX</li>
+                        <li><i class="fas fa-envelope"></i> info@discovernepal.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Discover Nepal. All rights reserved. | Real Nepal for Global Tourism</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        // Initialize Auth Navigation
+        if (typeof injectNavAuth === 'function') injectNavAuth();
+    </script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendations | Discover Nepal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="AI recommendation.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <img src="logo.png" alt="Discover Nepal Logo">
+                    <div class="logo-text">
+                        DISCOVER NEPAL
+                        <span>REALNEPALFOR GLOBALTOURIST</span>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="offlinemaps.html">Offline Maps</a></li>
+                    <li><a href="respectpoints.html">Respect Points</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    <li><a href="locallanguage.html">Local Language Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Add this section right after the header -->
+    <!-- Feature Hero -->
+    <section class="feature-hero ai-recommendations">
+        <div class="container">
+            <h1>AI-Powered Recommendations</h1>
+            <p>Get personalized trip suggestions based on your interests and travel style</p>
+        </div>
+    </section>
+
+    <!-- Feature Demo -->
+    <section class="feature-demo">
+        <div class="container">
+            <div class="ai-demo-container">
+                <div class="ai-form">
+                    <h2>Tell Us Your Preferences</h2>
+                    <form id="recommendation-form">
+                        <div class="form-group">
+                            <label>Travel Style:</label>
+                            <select id="travel-style" required>
+                                <option value="">Select your style</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Relaxation">Relaxation</option>
+                                <option value="Spiritual">Spiritual</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Specific Interests:</label>
+                            <div class="interest-tags" id="interest-tags">
+                                <input type="checkbox" id="hiking" name="interests" value="Hiking" class="hidden-checkbox">
+                                <label for="hiking" class="tag">Hiking & Trekking</label>
+                                
+                                <input type="checkbox" id="cuisine" name="interests" value="Local Cuisine" class="hidden-checkbox">
+                                <label for="cuisine" class="tag">Local Cuisine</label>
+                                
+                                <input type="checkbox" id="history" name="interests" value="History" class="hidden-checkbox">
+                                <label for="history" class="tag">History & Heritage</label>
+                                
+                                <input type="checkbox" id="temples" name="interests" value="Temples" class="hidden-checkbox">
+                                <label for="temples" class="tag">Temples / Mandirs</label>
+                                
+                                <input type="checkbox" id="monasteries" name="interests" value="Monasteries" class="hidden-checkbox">
+                                <label for="monasteries" class="tag">Gumbas / Monasteries</label>
+                                
+                                <input type="checkbox" id="wildlife" name="interests" value="Wildlife" class="hidden-checkbox">
+                                <label for="wildlife" class="tag">Wildlife & Safaris</label>
+                                
+                                <input type="checkbox" id="lakes" name="interests" value="Lakes" class="hidden-checkbox">
+                                <label for="lakes" class="tag">Lakes & Rivers</label>
+                                
+                                <input type="checkbox" id="mountains" name="interests" value="Mountains" class="hidden-checkbox">
+                                <label for="mountains" class="tag">Mountain Peaks</label>
+                                
+                                <input type="checkbox" id="festivals" name="interests" value="Festivals" class="hidden-checkbox">
+                                <label for="festivals" class="tag">Festivals</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Travel Duration (in days):</label>
+                            <input type="number" id="travel-duration" min="1" max="100" placeholder="e.g. 7" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #495057;">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Get Recommendations</button>
+                    </form>
+                </div>
+                <div class="ai-results" id="ai-results">
+                    <h3>Your Personalized Recommendations</h3>
+                    <div id="recommendations-container">
+                        <!-- Results will appear here -->
+                        <div class="empty-state">
+                            <p>Fill out the form to get personalized recommendations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Files -->
+    <script src="auth.js"></script>
+    <script>injectNavAuth();</script>
+    <script src="datadestinations.js"></script>
+    <script src="airecommendation-engine.js"></script>
+</body>
+</html>

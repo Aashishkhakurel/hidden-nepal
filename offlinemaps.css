@@ -1,0 +1,51 @@
+/* Offline Maps Feature */
+.offline-maps {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../assets/map-bg.jpg');
+    background-size: cover;
+    color: white;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.feature-demo {
+    padding: 4rem 0;
+}
+
+.demo-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.demo-text {
+    flex: 1;
+    text-align: left;
+}
+
+.demo-text ul {
+    margin: 1.5rem 0;
+    list-style-type: none;
+}
+
+.demo-text li {
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.demo-text li:before {
+    content: '✓';
+    color: var(--primary-green);
+    position: absolute;
+    left: 0;
+}
+
+.demo-image {
+    flex: 1;
+}
+
+.demo-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}

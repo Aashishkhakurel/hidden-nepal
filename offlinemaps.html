@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentic Maps | Discover Nepal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f4f7f6; }
+        .map-hero { background: linear-gradient(135deg, #1abc9c, #16a085); padding: 40px 0; color: #fff; text-align: center; }
+        
+        .map-container-wrap { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        
+        .map-controls {
+            background: #fff; padding: 20px; border-radius: 20px; margin-bottom: 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); flex-wrap: wrap; gap: 20px;
+        }
+        
+        /* Toggle Switch */
+        .mode-toggle { display: flex; align-items: center; gap: 15px; }
+        .switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #e67e22; }
+        input:checked + .slider:before { transform: translateX(26px); }
+        .mode-label { font-weight: 700; font-size: 14px; color: #34495e; }
+
+        .map-view-box {
+            position: relative; height: 600px; border-radius: 24px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1); border: 4px solid #fff;
+            display: flex;
+        }
+        
+        /* Routing Sidebar */
+        .routing-sidebar {
+            width: 320px; background: #fff; border-right: 1px solid #eee;
+            padding: 24px; display: flex; flex-direction: column; gap: 20px;
+            z-index: 10;
+        }
+        .route-input-group { position: relative; }
+        .route-input-group label { font-size: 11px; font-weight: 700; color: #95a5a6; text-transform: uppercase; margin-bottom: 6px; display: block; }
+        .route-input { width: 100%; padding: 12px 14px; padding-left: 36px; border: 2px solid #f0f0f0; border-radius: 12px; font-family: Poppins; font-size: 13px; outline: none; transition: 0.2s; }
+        .route-input:focus { border-color: #1abc9c; }
+        .route-input-group i { position: absolute; left: 14px; top: 34px; color: #bdc3c7; }
+
+        .btn-route {
+            background: linear-gradient(135deg, #1abc9c, #16a085); color: #fff;
+            border: none; padding: 14px; border-radius: 12px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 8px 20px rgba(26,188,156,0.3); transition: 0.2s;
+        }
+        .btn-route:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(26,188,156,0.4); }
+        
+        .location-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #3498db; box-shadow: 0 0 0 4px rgba(52,152,219,0.2); }
+
+        /* Map Canvas */
+        .map-canvas-area { flex: 1; position: relative; overflow: hidden; }
+        #google-map, #offline-map { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.5s ease; }
+        #offline-map { 
+            background: #eef2f3; display: none; opacity: 0; 
+            background-image: url('https://www.transparenttextures.com/patterns/cartographer.png');
+            align-items: center; justify-content: center;
+        }
+        #offline-map.active { display: flex; opacity: 1; }
+        #google-map.hidden { opacity: 0; pointer-events: none; }
+
+        /* SVG Path for Offline Mode */
+        #offline-path-layer { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+        .pathway { fill: none; stroke: #e67e22; stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2s ease-in-out; stroke-linecap: round; stroke-linejoin: round; }
+
+        .offline-message { text-align: center; color: #7f8c8d; max-width: 400px; z-index: 5; }
+        .offline-message i { font-size: 64px; color: #e67e22; margin-bottom: 20px; }
+        
+        /* Custom Markers for Offline Mode */
+        .marker {
+            position: absolute; width: 44px; height: 44px; background: #fff;
+            border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer;
+            transition: all 0.2s; border: 3px solid #e67e22;
+        }
+        .marker i { transform: rotate(45deg); font-size: 20px; color: #e67e22; }
+        .marker:hover { transform: rotate(-45deg) scale(1.1); z-index: 100; background: #e67e22; border-color: #fff; }
+        .marker:hover i { color: #fff; }
+
+        .marker-popup {
+            position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+            background: #fff; padding: 12px; border-radius: 12px; width: 180px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: none; z-index: 110;
+        }
+        .marker:hover .marker-popup { display: block; }
+        .marker-popup h4 { font-size: 13px; margin-bottom: 4px; color: #2c3e50; }
+        .marker-popup p { font-size: 11px; color: #7f8c8d; margin: 0; }
+
+        /* Auth/Nav Extras */
+        .btn-admin-nav { background: linear-gradient(135deg,#e67e22,#d35400); color: #fff!important; padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+        .nav-user-dropdown { position: relative; }
+        .nav-user-btn { display: flex; align-items: center; gap: 8px; background: none; border: none; color: #fff; cursor: pointer; font-family: Poppins,sans-serif; font-size: 13px; font-weight: 500; }
+        .nav-avatar { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #e67e22; }
+        .nav-dropdown { position: absolute; top: calc(100% + 10px); right: 0; background: #2c3e50; border-radius: 12px; min-width: 180px; padding: 8px 0; box-shadow: 0 8px 28px rgba(0,0,0,0.25); display: none; z-index: 200; }
+        .nav-dropdown.show { display: block; }
+        .nav-dropdown a { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #ecf0f1; font-size: 13px; text-decoration: none; }
+        .nav-dropdown a:hover { background: rgba(255,255,255,0.08); }
+        .cart-badge { position: absolute; top: -8px; right: -8px; background: #e74c3c; color: #fff; font-size: 10px; min-width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="Logo">
+                    <div class="logo-text">DISCOVER NEPAL <span>REAL NEPAL FOR GLOBAL TOURIST</span></div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="offlinemaps.html" style="color:#1abc9c;font-weight:700">Maps</a></li>
+                    <li><a href="Marketplace.html">Marketplace</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="map-hero">
+        <div class="container">
+            <h1><i class="fas fa-map-marked-alt"></i> Authentic Nepal Guide</h1>
+            <p>Explore hidden gems and navigate even without an internet connection</p>
+        </div>
+    </section>
+
+    <div class="map-container-wrap">
+        <div class="map-controls">
+            <div class="mode-toggle">
+                <span class="mode-label"><i class="fas fa-wifi"></i> Online Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="offline-switch" onchange="toggleMapMode()">
+                    <span class="slider"></span>
+                </label>
+                <span class="mode-label"><i class="fas fa-plane-slash"></i> Offline Mode</span>
+            </div>
+            <div style="color:#7f8c8d;font-size:13px;font-weight:500">
+                <i class="fas fa-info-circle" style="color:#1abc9c"></i> Tips: Authentic points are highlighted in orange.
+            </div>
+        </div>
+
+        <div class="map-view-box">
+            <!-- Sidebar -->
+            <div class="routing-sidebar">
+                <h3 style="font-size:16px;font-weight:800;color:#2c3e50;margin-bottom:8px"><i class="fas fa-directions"></i> Plan Your Route</h3>
+                <p style="font-size:12px;color:#7f8c8d;margin-bottom:10px">Find the shortest path to your destination.</p>
+                
+                <div class="route-input-group">
+                    <label>Current Location</label>
+                    <i class="fas fa-map-marker-alt" style="color:#3498db"></i>
+                    <input class="route-input" id="start-node" placeholder="Your current spot..." value="Kathmandu Durbar Square">
+                </div>
+
+                <div class="route-input-group">
+                    <label>Destination</label>
+                    <i class="fas fa-flag-checkered" style="color:#e67e22"></i>
+                    <input class="route-input" id="end-node" placeholder="Where to go?" list="destinations">
+                    <datalist id="destinations">
+                        <option value="Hidden Monastery">
+                        <option value="Artisan Kitchen">
+                        <option value="Secret Viewpoint">
+                        <option value="Natural Spring">
+                        <option value="Boudhanath Stupa">
+                    </datalist>
+                </div>
+
+                <button class="btn-route" onclick="calculatePath()">
+                    <i class="fas fa-route"></i> Find Shortest Path
+                </button>
+
+                <div id="route-info" style="margin-top:auto;padding:16px;background:#f8f9fa;border-radius:12px;display:none">
+                    <div style="font-weight:700;font-size:14px;color:#2c3e50" id="route-res-title">Fastest Route Found</div>
+                    <div style="font-size:12px;color:#7f8c8d;margin-top:4px" id="route-res-stats">Calculating...</div>
+                </div>
+
+                <button class="header-btn" style="width:100%;justify-content:center" onclick="simulateMyLocation()">
+                    <i class="fas fa-location-arrow"></i> My Location
+                </button>
+            </div>
+
+            <!-- Map Area -->
+            <div class="map-canvas-area">
+                <!-- Online: Google Maps -->
+                <iframe id="google-map" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.300676442654!2d85.3119103150619!3d27.70895598279012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb18fcb0394595%3A0xc3f8e58d4361e6!2sKathmandu%20Durbar%20Square!5e0!3m2!1sen!2snp!4v1653456789123!5m2!1sen!2snp" 
+                    frameborder="0" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+                <!-- Offline Simulation -->
+                <div id="offline-map">
+                    <svg id="offline-path-layer"><path id="pathway-line" class="pathway" d="" /></svg>
+                    
+                    <div class="offline-message">
+                        <i class="fas fa-database"></i>
+                        <h2>Cached Authentic View</h2>
+                        <p>You are viewing the offline satellite-cached map. Authentic local markers are still fully interactive.</p>
+                    </div>
+
+                    <!-- Simulated Offline Markers with unique IDs -->
+                    <div class="marker" id="m-monastery" style="top:25%; left:30%;">
+                        <i class="fas fa-gem"></i>
+                        <div class="marker-popup">
+                            <h4>Hidden Monastery</h4>
+                            <p>15th-century hidden courtyard.</p>
+                        </div>
+                    </div>
+                    <div class="marker" id="m-kitchen" style="top:45%; left:60%;">
+                        <i class="fas fa-utensils"></i>
+                        <div class="marker-popup">
+                            <h4>Artisan Kitchen</h4>
+                            <p>Authentic Newari set.</p>
+                        </div>
+                    </div>
+                    <div class="marker" id="m-viewpoint" style="top:70%; left:20%;">
+                        <i class="fas fa-mountain"></i>
+                        <div class="marker-popup">
+                            <h4>Secret Viewpoint</h4>
+                            <p>360 view of Annapurna.</p>
+                        </div>
+                    </div>
+                    <div class="marker" id="m-spring" style="top:15%; left:75%;">
+                        <i class="fas fa-water"></i>
+                        <div class="marker-popup">
+                            <h4>Natural Spring</h4>
+                            <p>Holy water source.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="auth.js"></script>
+<script>
+injectNavAuth();
+
+function toggleMapMode() {
+    const isOffline = document.getElementById('offline-switch').checked;
+    const gMap = document.getElementById('google-map');
+    const oMap = document.getElementById('offline-map');
+    document.getElementById('pathway-line').style.strokeDashoffset = '1000'; // reset path
+
+    if (isOffline) {
+        gMap.classList.add('hidden');
+        oMap.classList.add('active');
+        showToast('Offline Mode Enabled. Using cached data.');
+    } else {
+        gMap.classList.remove('hidden');
+        oMap.classList.remove('active');
+        showToast('Back Online. Loading live data.');
+    }
+}
+
+function calculatePath() {
+    const start = document.getElementById('start-node').value;
+    const end = document.getElementById('end-node').value;
+    const isOffline = document.getElementById('offline-switch').checked;
+
+    if (!end) { showToast('Select a destination first.'); return; }
+
+    const info = document.getElementById('route-info');
+    info.style.display = 'block';
+    document.getElementById('route-res-stats').textContent = 'Shortest path calculated...';
+
+    if (isOffline) {
+        animateOfflinePath(end);
+    } else {
+        // Online: Update iframe to show directions
+        const baseUrl = "https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d113032.55938075308!2d85.3090!3d27.70076!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e6!4m5!1s0x39eb18fcb0394595%3A0xc3f8e58d4361e6!2sKathmandu%20Durbar%20Square!3m2!1d27.7039!2d85.3060!4m5!1s0x39eb19183dc61775%3A0x6d04cd2b4d8305c4!2sBoudhanath%20Stupa!3m2!1d27.7215!2d85.3620!5e0!3m2!1sen!2snp!4v1653456789123!5m2!1sen!2snp";
+        document.getElementById('google-map').src = baseUrl;
+        document.getElementById('route-res-stats').textContent = 'Live directions loaded via Google Maps.';
+    }
+}
+
+function animateOfflinePath(destination) {
+    const markerMap = {
+        'Hidden Monastery': 'm-monastery',
+        'Artisan Kitchen': 'm-kitchen',
+        'Secret Viewpoint': 'm-viewpoint',
+        'Natural Spring': 'm-spring'
+    };
+    
+    const targetId = markerMap[destination];
+    if (!targetId) { showToast('Path unavailable offline for this spot.'); return; }
+
+    const markerEl = document.getElementById(targetId);
+    const rect = markerEl.getBoundingClientRect();
+    const mapArea = document.querySelector('.map-canvas-area').getBoundingClientRect();
+    
+    // Calculate relative coordinates
+    const x = rect.left - mapArea.left + rect.width/2;
+    const y = rect.top - mapArea.top + rect.height/2;
+
+    const pathLine = document.getElementById('pathway-line');
+    // Draw a zigzag "trail" route
+    const startX = 50, startY = 400; // Simulated user current pos
+    pathLine.setAttribute('d', `M ${startX} ${startY} L 150 300 L ${x-50} ${y+50} L ${x} ${y}`);
+    
+    pathLine.style.strokeDashoffset = '1000';
+    setTimeout(() => {
+        pathLine.style.strokeDashoffset = '0';
+        document.getElementById('route-res-stats').textContent = 'Shortest trail: 4.2 km · 1h 15m (Walking)';
+    }, 100);
+}
+
+function simulateMyLocation() {
+    showToast('Locating your position...');
+    setTimeout(() => {
+        document.getElementById('start-node').value = 'Current Spot (My Location)';
+        showToast('Location fixed: Kathmandu Durbar Square Area');
+    }, 1500);
+}
+
+function showToast(msg) {
+    const t = document.createElement('div');
+    t.style.cssText = `position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9999;background:#2c3e50;color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-family:Poppins,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.3);`;
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2500);
+}
+</script>
+</body>
+</html>

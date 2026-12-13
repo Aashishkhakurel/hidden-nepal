@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Discover Nepal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<div class="auth-bg">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <!-- Logo -->
+        <div class="auth-logo">
+            <img src="logo.png" alt="Discover Nepal">
+            <div class="auth-logo-text">
+                DISCOVER NEPAL
+                <span>REAL NEPAL FOR GLOBAL TOURIST</span>
+            </div>
+        </div>
+
+        <!-- Login / Register Tabs -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchMainTab('login')">Sign In</button>
+            <button class="auth-tab" id="tab-register" onclick="switchMainTab('register')">Register</button>
+        </div>
+
+        <!-- Alert Box -->
+        <div class="auth-alert" id="auth-alert"></div>
+
+        <!-- ══ LOGIN PANEL ══════════════════════════════════════ -->
+        <div id="panel-login">
+            <p class="auth-subtitle">Welcome back! Choose how to sign in.</p>
+
+            <!-- Method Tabs -->
+            <div class="method-tabs">
+                <button class="method-tab active" id="m-email" onclick="switchMethod('email')">
+                    <i class="fas fa-envelope"></i>Email
+                </button>
+                <button class="method-tab" id="m-phone" onclick="switchMethod('phone')">
+                    <i class="fas fa-mobile-alt"></i>Phone OTP
+                </button>
+                <button class="method-tab" id="m-google" onclick="googleSignIn()">
+                    <i class="fab fa-google"></i>Google
+                </button>
+            </div>
+
+            <!-- Email Login -->
+            <div id="form-email">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input class="form-input" id="login-email" type="email" placeholder="your@email.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-input" id="login-pass" type="password" placeholder="Enter password" autocomplete="current-password">
+                </div>
+                <button class="btn-primary-auth" onclick="doEmailLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <div class="auth-footer" style="margin-top:14px;">
+                    <small>Admin? Use: admin@nepal.com / admin123</small>
+                </div>
+            </div>
+
+            <!-- Phone OTP -->
+            <div id="form-phone" style="display:none">
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <div class="input-group">
+                        <input class="form-input" id="phone-input" type="tel" placeholder="+977 98XXXXXXXX" style="max-width:200px">
+                        <button class="btn-send-otp" id="btn-send-otp" onclick="doSendOTP()">Send Code</button>
+                    </div>
+                </div>
+                <div class="otp-demo-box" id="otp-demo-box">
+                    🔐 Demo OTP Code: <strong id="otp-display"></strong>
+                </div>
+                <div class="form-group" id="otp-input-group" style="display:none">
+                    <label class="form-label">Verification Code</label>
+                    <input class="form-input" id="otp-input" type="text" placeholder="Enter 6-digit code" maxlength="6" style="letter-spacing:6px;font-size:20px;text-align:center">
+                </div>
+                <button class="btn-primary-auth" id="btn-verify-otp" style="display:none" onclick="doVerifyOTP()">
+                    <i class="fas fa-check-circle"></i> Verify & Login
+                </button>
+            </div>
+        </div>
+
+        <!-- ══ REGISTER PANEL ═══════════════════════════════════ -->
+        <div id="panel-register" style="display:none">
+            <p class="auth-subtitle">Join Nepal's authentic tourism community.</p>
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input class="form-input" id="reg-name" type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input class="form-input" id="reg-email" type="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone Number (optional)</label>
+                <input class="form-input" id="reg-phone" type="tel" placeholder="+977 98XXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input class="form-input" id="reg-pass" type="password" placeholder="Create a strong password">
+            </div>
+            <button class="btn-primary-auth" onclick="doRegister()">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+
+            <div class="or-divider"><span>or sign up with</span></div>
+            <button class="btn-outline-auth" onclick="googleSignIn()">
+                <svg class="google-icon" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Continue with Google
+            </button>
+        </div>
+
+        <div class="auth-footer" id="auth-switch-footer">
+            Don't have an account? <a href="#" onclick="switchMainTab('register')">Create one</a>
+        </div>
+    </div>
+</div>
+
+<!-- Google Sign-In Modal (Simulated) -->
+<div id="google-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;display:none;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:32px 36px;max-width:360px;width:90%;text-align:center;animation:cardIn 0.4s ease">
+        <svg width="48" height="48" viewBox="0 0 24 24" style="margin-bottom:12px">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <h3 style="font-family:Poppins;color:#2c3e50;font-size:18px;margin-bottom:6px">Sign in with Google</h3>
+        <p style="font-family:Poppins;font-size:13px;color:#666;margin-bottom:20px">Choose an account to continue to Discover Nepal</p>
+        <div id="google-accounts"></div>
+        <button onclick="closeGoogleModal()" style="font-family:Poppins;font-size:13px;color:#666;border:none;background:none;cursor:pointer;margin-top:12px">✕ Cancel</button>
+    </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+    // Redirect if already logged in
+    if (getCurrentUser()) window.location.href = 'index.html';
+
+    // Particle generation
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.cssText = `left:${Math.random()*100}%;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;animation-duration:${8+Math.random()*14}s;animation-delay:${Math.random()*10}s;opacity:${0.2+Math.random()*0.5}`;
+        pc.appendChild(p);
+    }
+
+    let currentMethod = 'email';
+
+    function switchMainTab(tab) {
+        const isLogin = tab === 'login';
+        document.getElementById('panel-login').style.display = isLogin ? 'block' : 'none';
+        document.getElementById('panel-register').style.display = isLogin ? 'none' : 'block';
+        document.getElementById('tab-login').classList.toggle('active', isLogin);
+        document.getElementById('tab-register').classList.toggle('active', !isLogin);
+        document.getElementById('auth-switch-footer').innerHTML = isLogin
+            ? `Don't have an account? <a href="#" onclick="switchMainTab('register')">Create one</a>`
+            : `Already have an account? <a href="#" onclick="switchMainTab('login')">Sign in</a>`;
+        hideAlert();
+    }
+
+    function switchMethod(method) {
+        currentMethod = method;
+        document.getElementById('form-email').style.display = method === 'email' ? 'block' : 'none';
+        document.getElementById('form-phone').style.display = method === 'phone' ? 'block' : 'none';
+        ['email','phone','google'].forEach(m => document.getElementById('m-'+m)?.classList.toggle('active', m === method));
+        hideAlert();
+    }
+
+    function showAlert(msg, type='error') {
+        const el = document.getElementById('auth-alert');
+        el.textContent = msg; el.className = 'auth-alert ' + type; el.style.display = 'block';
+    }
+    function hideAlert() {
+        const el = document.getElementById('auth-alert');
+        el.style.display = 'none';
+    }
+
+    function doEmailLogin() {
+        const email = document.getElementById('login-email').value.trim();
+        const pass  = document.getElementById('login-pass').value;
+        if (!email || !pass) { showAlert('Please enter email and password.'); return; }
+        const result = loginWithEmail(email, pass);
+        if (result.success) {
+            showAlert('Login successful! Redirecting...', 'success');
+            setTimeout(() => { window.location.href = result.user.role === 'admin' ? 'admin.html' : 'index.html'; }, 900);
+        } else {
+            showAlert(result.error);
+        }
+    }
+
+    let pendingPhone = '';
+    function doSendOTP() {
+        const phone = document.getElementById('phone-input').value.trim();
+        if (phone.length < 7) { showAlert('Enter a valid phone number.'); return; }
+        pendingPhone = phone;
+        const code = sendOTP(phone);
+        document.getElementById('otp-display').textContent = code;
+        document.getElementById('otp-demo-box').style.display = 'block';
+        document.getElementById('otp-input-group').style.display = 'block';
+        document.getElementById('btn-verify-otp').style.display = 'block';
+        document.getElementById('btn-send-otp').disabled = true;
+        document.getElementById('btn-send-otp').textContent = 'Sent!';
+        hideAlert();
+    }
+
+    function doVerifyOTP() {
+        const code = document.getElementById('otp-input').value.trim();
+        if (!verifyOTP(pendingPhone, code)) { showAlert('Invalid code. Please try again.'); return; }
+        const result = loginWithPhone(pendingPhone);
+        if (result.success) {
+            showAlert('Phone verified! Redirecting...', 'success');
+            setTimeout(() => window.location.href = 'index.html', 900);
+        } else { showAlert(result.error); }
+    }
+
+    function doRegister() {
+        const name  = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const pass  = document.getElementById('reg-pass').value;
+        if (!name || !email || !pass) { showAlert('Name, email, and password are required.'); return; }
+        if (pass.length < 6) { showAlert('Password must be at least 6 characters.'); return; }
+        const result = registerUser({ name, email, password: pass, phone });
+        if (result.success) {
+            showAlert('Account created! Redirecting...', 'success');
+            setTimeout(() => window.location.href = 'index.html', 900);
+        } else { showAlert(result.error); }
+    }
+
+    // Simulated Google accounts
+    const fakeGoogleAccounts = [
+        { name:'Aarav Sharma', email:'aarav.sharma@gmail.com', avatar:'https://ui-avatars.com/api/?name=Aarav+Sharma&background=4285f4&color=fff' },
+        { name:'Priya Nepal', email:'priya.nepal@gmail.com', avatar:'https://ui-avatars.com/api/?name=Priya+Nepal&background=34a853&color=fff' },
+    ];
+
+    function googleSignIn() {
+        const modal = document.getElementById('google-modal');
+        const container = document.getElementById('google-accounts');
+        container.innerHTML = fakeGoogleAccounts.map(acc => `
+            <div onclick="selectGoogleAccount('${acc.name}','${acc.email}','${acc.avatar}')"
+                 style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #eee;border-radius:10px;margin-bottom:8px;cursor:pointer;transition:all .2s;font-family:Poppins"
+                 onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='#fff'">
+                <img src="${acc.avatar}" style="width:36px;height:36px;border-radius:50%">
+                <div style="text-align:left"><div style="font-weight:600;font-size:14px;color:#2c3e50">${acc.name}</div><div style="font-size:12px;color:#666">${acc.email}</div></div>
+            </div>`).join('');
+        modal.style.display = 'flex';
+    }
+
+    function closeGoogleModal() {
+        document.getElementById('google-modal').style.display = 'none';
+    }
+
+    function selectGoogleAccount(name, email, avatar) {
+        const users = JSON.parse(localStorage.getItem('dn_users') || '[]');
+        let user = users.find(u => u.email === email);
+        if (!user) {
+            const result = registerUser({ name, email, password: 'google_sso', phone: '', role: 'user' });
+            user = result.user;
+            // Override avatar with Google-style one
+            user.avatar = avatar;
+            const updatedUsers = JSON.parse(localStorage.getItem('dn_users') || '[]');
+            const idx = updatedUsers.findIndex(u => u.email === email);
+            if (idx > -1) { updatedUsers[idx].avatar = avatar; localStorage.setItem('dn_users', JSON.stringify(updatedUsers)); }
+        }
+        setCurrentUser({ ...user, avatar });
+        closeGoogleModal();
+        showAlert('Google sign-in successful! Redirecting...', 'success');
+        setTimeout(() => window.location.href = 'index.html', 900);
+    }
+
+    // Enter key support
+    document.getElementById('login-pass')?.addEventListener('keydown', e => e.key === 'Enter' && doEmailLogin());
+    document.getElementById('otp-input')?.addEventListener('keydown', e => e.key === 'Enter' && doVerifyOTP());
+</script>
+</body>
+</html>

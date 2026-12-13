@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Language Support | Discover Nepal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="locallanguage.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <img src="logo.png" alt="Discover Nepal Logo">
+                    <div class="logo-text">
+                        DISCOVER NEPAL
+                        <span>REALNEPALFOR GLOBALTOURIST</span>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="offlinemaps.html">Offline Maps</a></li>
+                    <li><a href="AI recommendation.html">AI Recommendation</a></li>
+                     <li><a href="Marketplace.html">Marketplace</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    
+                </ul>
+                <div class="language-switcher">
+                    <select id="language-selector">
+                        <option value="en">English</option>
+                        <option value="ne">नेपाली</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero local-language">
+        <div class="container">
+            <h1 class="lang-en">Local Language Support</h1>
+            <h1 class="lang-ne" style="display:none">स्थानीय भाषा समर्थन</h1>
+            <p class="lang-en">Experience Nepal in your preferred language with voice assistance</p>
+            <p class="lang-ne" style="display:none">तपाईंको मनपर्ने भाषामा आवाज सहायतासहित नेपालको अनुभव लिनुहोस्</p>
+        </div>
+    </section>
+
+    <!-- Feature Demo -->
+    <section class="feature-demo">
+        <div class="container">
+            <div class="demo-container">
+                <div class="language-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3 class="lang-en">Nepali Language Interface</h3>
+                        <h3 class="lang-ne" style="display:none">नेपाली भाषा इन्टरफेस</h3>
+                        <p class="lang-en">Full app experience in Nepali language</p>
+                        <p class="lang-ne" style="display:none">नेपाली भाषामा पूर्ण अनुप्रयोग अनुभव</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3 class="lang-en">Voice Commands</h3>
+                        <h3 class="lang-ne" style="display:none">आवाज आदेश</h3>
+                        <p class="lang-en">Navigate using Nepali voice commands</p>
+                        <p class="lang-ne" style="display:none">नेपाली आवाज आदेशहरू प्रयोग गरेर नेभिगेट गर्नुहोस्</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="lang-en">Audio Guides</h3>
+                        <h3 class="lang-ne" style="display:none">अडियो गाइडहरू</h3>
+                        <p class="lang-en">Local language audio tours</p>
+                        <p class="lang-ne" style="display:none">स्थानीय भाषा अडियो भ्रमण</p>
+                    </div>
+                </div>
+
+                <div class="voice-demo">
+                    <h2 class="lang-en">Try Voice Input</h2>
+                    <h2 class="lang-ne" style="display:none">आवाज इनपुट प्रयास गर्नुहोस्</h2>
+                    <div class="voice-input-container">
+                        <div class="voice-input-box" id="voice-input">
+                            <p class="lang-en placeholder">Tap the microphone and speak in Nepali</p>
+                            <p class="lang-ne placeholder" style="display:none">माइक्रोफोन थिच्नुहोस् र नेपालीमा बोल्नुहोस्</p>
+                        </div>
+                        <button class="voice-btn" id="voice-btn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    <div class="voice-examples">
+                        <p class="lang-en">Try saying:</p>
+                        <p class="lang-ne" style="display:none">यसो भन्न प्रयास गर्नुहोस्:</p>
+                        <ul>
+                            <li class="lang-en">"Show me temples near Pokhara"</li>
+                            <li class="lang-ne" style="display:none">"मलाई पोखरा नजिकका मन्दिरहरू देखाउनुहोस्"</li>
+                            <li class="lang-en">"Find homestays in Mustang"</li>
+                            <li class="lang-ne" style="display:none">"मुस्ताङमा होमस्टेहरू फेला पार्नुहोस्"</li>
+                            <li class="lang-en">"How do I get to Bhaktapur?"</li>
+                            <li class="lang-ne" style="display:none">"म भक्तपुर कसरी पुग्न सक्छु?"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="auth.js"></script>
+    <script>injectNavAuth();</script>
+    <script src="local-language.js"></script>
+</body>
+</html>

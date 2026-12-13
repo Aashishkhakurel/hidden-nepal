@@ -1,0 +1,150 @@
+/* Local Language Feature */
+.local-language {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../assets/language-bg.jpg');
+    background-size: cover;
+    color: white;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.language-switcher {
+    margin-left: auto;
+}
+
+.language-switcher select {
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background-color: white;
+    color: var(--dark-text);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Language Features Grid */
+.language-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.language-features .feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.language-features .feature-icon {
+    font-size: 2.5rem;
+    color: var(--primary-orange);
+    margin-bottom: 1.5rem;
+}
+
+.language-features h3 {
+    color: var(--primary-green);
+    margin-bottom: 1rem;
+}
+
+/* Voice Input Demo */
+.voice-demo {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.voice-input-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.voice-input-box {
+    flex: 1;
+    min-height: 60px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    transition: all 0.3s;
+}
+
+.voice-input-box.active {
+    border-color: var(--primary-orange);
+    background-color: var(--light-orange);
+}
+
+.voice-input-box.listening {
+    border-color: var(--primary-green);
+    background-color: var(--light-green);
+}
+
+.voice-input-box p {
+    margin: 0;
+    color: #666;
+    text-align: center;
+}
+
+.voice-input-box .placeholder {
+    color: #999;
+}
+
+.voice-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.voice-btn:hover {
+    background-color: #e68a2e;
+    transform: scale(1.05);
+}
+
+.voice-btn.listening {
+    background-color: var(--primary-green);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(46, 139, 87, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0); }
+}
+
+.voice-examples {
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.voice-examples ul {
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+}
+
+.voice-examples li {
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+/* Nepali Language Specific Styles */
+:lang(ne) {
+    font-family: 'Mukta', 'Poppins', sans-serif;
+}
+
+.lang-ne {
+    font-family: 'Mukta', sans-serif;
+    line-height: 1.6;
+}
